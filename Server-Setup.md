@@ -2,15 +2,9 @@ Follow these instructions to setup your own CodaLab server.
 
 ## Get the source code
 
-Check out the
-[codalab-worksheets](https://github.com/codalab/codalab-worksheets) repository
-for the website and the [codalab-cli](https://github.com/codalab/codalab-cli)
-repository for the bundle service, respectively:
-
     git clone https://github.com/codalab/codalab-worksheets
-    git clone https://github.com/codalab/codalab-cli
 
-In the following, `$HOME` will refer to the directory where `codalab-worksheets` and `codalab-cli` reside.
+In the following, `$HOME` will refer to the repository root of `codalab-worksheets`.
 
 Configuration files will be stored in `$CODALAB_HOME`, which by default is `~/.codalab`.
 
@@ -31,25 +25,24 @@ Install MySQL for the backend:
 
 [Install Docker](Installing-Docker) so that you can run commands (instructions in the link).
 
-Now, run the setup scripts for each repository to install the necessary
+Now, run the setup scripts to install the necessary
 packages (in user space):
 
-    (cd $HOME/codalab-worksheets && ./setup.sh)
-    (cd $HOME/codalab-cli && ./setup.sh server)
+    (cd $HOME && ./setup.sh server)
 
 Activate the virtualenv created in the CLI repo folder for ease of use
 
-    source $HOME/codalab-cli/venv/bin/activate
+    source $HOME/venv/bin/activate
 
 If you use another shell like `zsh` or `fish` use:
 
-    source $HOME/codalab-cli/venv/bin/activate.fish|zsh
+    source $HOME/venv/bin/activate.fish|zsh
 
-Activating the virtualenv appends the recently install codalab binaries to your PATH so you do not need to invoke `codalab/bin/cl` every time you want to use the Codalab CLI. If for some reason you cannot activate the virtualenv, just replace all the calls to `cl` or `cl-worker` with `$HOME/codalab-cli/codalab/bin/cl` and `$HOME/codalab-cli/codalab/bin/cl-worker` respectively.
+Activating the virtualenv appends the recently install codalab binaries to your PATH so you do not need to invoke `codalab/bin/cl` every time you want to use the Codalab CLI. If for some reason you cannot activate the virtualenv, just replace all the calls to `cl` or `cl-worker` with `$HOME/codalab/bin/cl` and `$HOME/codalab/bin/cl-worker` respectively.
 
 ## Configure the database
 
-The `codalab-cli` repository uses a MySQL database to store all the bundle
+CodaLab uses a MySQL database to store all the bundle
 information.
 
 Type 
@@ -94,8 +87,7 @@ docker](Installing-Docker).
 Then create the root `codalab` user as follows, who can run bundles on behalf
 of all users:
 
-    cd $HOME/codalab-cli
-    scripts/create-root-user.py
+    cd $HOME && scripts/create-root-user.py
 
 Create a file `$CODALAB_HOME/root.password` with `codalab` on the first line
 and the password on the second:
@@ -107,7 +99,8 @@ Make sure this file is only accessible to you:
 
     chmod 600 $CODALAB_HOME/root.password
 
-If you want your workers to support jobs that use NVIDIA GPUs (e.g. CUDA, cuDNN, etc.), you should install the `nvidia-docker` plugin on your machine as well, and make sure that `nvidia-docker-plugin` is listening at `localhost:3476`. Instructions for installation are found here:
+If you want your workers to support jobs that use NVIDIA GPUs (e.g. CUDA, cuDNN, etc.), you should install the `nvidia-docker` plugin on your machine as well. 
+Instructions for installation are found here:
 https://github.com/NVIDIA/nvidia-docker 
 
 ## Start NGINX
@@ -115,17 +108,17 @@ https://github.com/NVIDIA/nvidia-docker
 We use NGINX to put all CodaLab servers (website, bundle service) behind one
 endpoint.
 
-First we need to generate the `nginx.conf` file (this also generates a
-`supervisord.conf` file which is used in production, but we won't use it here):
+The `codalab-worksheets` repo comes with a `nginx.conf` file that provides a basic nginx config for running the 
+frontend Web server and the REST server.
 
-    cd $HOME/codalab-worksheets/codalab
-    ./manage config_gen
-
-This creates a nginx config file called `$HOME/codalab-worksheets/codalab/config/generated/nginx`
 This file is set to listen on port 80, but for local development purposes you might want to change that to port 8080 for example.
 
+Please get in touch with us if you have a more advanced use case.
+
+Also note that we're planning a release within the next two months of a Dockerized deployment that will automatically set up nginx and mysql for you.
+
 Follow the instructions below corresponding to your installation, which will guide you through
-how to install NGINX and to point it at the `nginx.conf` file that CodaLab generated. **Make sure
+how to install NGINX and to point it at the Codalab `nginx.conf`. **Make sure
 that you install at least version 1.7.x!**
 
 #### Ubuntu 
@@ -139,22 +132,22 @@ By default, `apt-get` on Ubuntu may install a version of NGINX older than 0.7.x.
 
 The easiest way to get nginx running is to add the line 
 
-    include $HOME/codalab-worksheets/codalab/config/generated/nginx
+    include $HOME/codalab/nginx.conf
 
 to the `http` block of `/etc/nginx/nginx.conf`
 
 #### Mac using Homebrew
 
     brew install nginx
-    cd $HOME/codalab-worksheets/codalab
-    sudo ln -sf $PWD/config/generated/nginx.conf /usr/local/etc/nginx/servers/codalab.conf
+    cd $HOME
+    sudo ln -sf $PWD/nginx.conf /usr/local/etc/nginx/servers/codalab.conf
     sudo nginx -s reload
 
 #### Mac using MacPorts
 
     sudo /opt/local/bin/port install nginx
-    cd $HOME/codalab-worksheets/codalab
-    sudo ln -sf $PWD/config/generated/nginx.conf /opt/local/etc/nginx/codalab.conf
+    cd $HOME
+    sudo ln -sf $PWD/nginx.conf /opt/local/etc/nginx/codalab.conf
 
 Make NGINX use that file by editing `/opt/local/etc/nginx/nginx.conf` and adding the following into the `http` section:
 
@@ -171,17 +164,16 @@ Now, having configured everything, we are ready to launch CodaLab.  The CodaLab
 deployment actually consists of six processes.
 
 _**Recommendation**_: Start each of the processes below in a separate window inside
-[GNU Screen](https://www.gnu.org/software/screen/).  Press Ctrl+C to kill
+[Tmux](https://github.com/tmux/tmux).  Press Ctrl+C to kill
 any of the processes (though you might want to do this with some care).
 
 ### Step 1: Start the website
 
-This is the Django app that serves HTML and Javascript, but relies on the
+This is the React app that serves HTML and Javascript, but relies on the
 backend for data.
 
-    cd $HOME/codalab-worksheets/codalab
-    ./manage runserver 127.0.0.1:2700
-
+    cd $HOME/frontend
+    serve -s build -l 2700
 
 ### Step 2: Start the API service
 
@@ -189,7 +181,6 @@ The worksheets API service provides the `/rest` endpoints which power the websit
 CLI, and any third-party applications.
 
     cl server
-
 
 ### Step 3: Start the the bundle manager
 
@@ -202,7 +193,7 @@ state) and schedules them onto workers:
 
 You can run 
 
-    cl-worker --server http://localhost:2900 --password $CODALAB_HOME/root.password
+    cl-worker --server http://localhost:2900 --password $CODALAB_HOME/root.password --verbose
 
 ### Step 5: Start the monitoring script (optional)
 
@@ -210,7 +201,7 @@ This script backs up the database periodically and does basic sanity checks
 (tries to run jobs) to make sure that everything is behaving properly:
 
     cd $HOME
-    codalab-cli/monitor.py
+    ./monitor.py
 
 ## Create initial worksheets
 
@@ -221,9 +212,8 @@ Create the default worksheets and populate with initial content:
 
 ## Test it out
 
-Navigate to [http://localhost:8080](http://localhost:8080) (or whatever port you configured nginx to listen on).
-  Try signing up for
-an account, creating some worksheets and bundles.
+Navigate to [http://localhost](http://localhost) (or whatever port you configured nginx to listen on).
+Try signing up for an account, creating some worksheets and bundles.
 
 Try out the CLI:
 
