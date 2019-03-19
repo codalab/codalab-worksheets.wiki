@@ -28,7 +28,8 @@ Install MySQL for the backend:
 Now, run the setup scripts to install the necessary
 packages (in user space):
 
-    (cd $HOME && ./setup.sh server)
+    (cd $HOME && ./setup.sh server && ./setup.sh frontend)
+
 
 Activate the virtualenv created in the CLI repo folder for ease of use
 
