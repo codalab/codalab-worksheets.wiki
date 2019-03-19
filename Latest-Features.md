@@ -1,3 +1,7 @@
+## Starting version 0.3.0 (March 2019) please refer to our [GitHub Releases](https://github.com/codalab/codalab-worksheets/releases) for latest features
+
+***
+
 ## Version 0.2.37 (October 23 2018)
 - Minor bugfixes to server
 
