@@ -1,219 +1,126 @@
-Follow these instructions to setup your own CodaLab server.
+It's very easy to run your own instance of CodaLab Worksheets!
+You may want to do this if you'd like to tightly integrate CodaLab with your computational resources
+or want to fully locally explore its features.
 
-## Get the source code
+We package a helper script that orchestrates a full CodaLab server on your machine in our GitHub repo.
+This script uses Docker to bring up all the necessary components.
 
+## Requirements
+
+All you need is a version of Docker and docker-compose compatible with docker-compose file version 3.5
+Note that while Docker/docker-compose should work cross-platform, we only test deployment on Ubuntu.
+If you'd like to deploy on Mac or Windows and run into issues, feel free to let us know, but those platforms
+are not fully supported at the moment.
+
+* [docker](https://docs.docker.com/install/) version 17.12.0+
+* [docker-compose](https://docs.docker.com/compose/install/) version 17.06.0+
+
+Make sure you have the source code:
+    
     git clone https://github.com/codalab/codalab-worksheets
 
-In the following, `$HOME` will refer to the repository root of `codalab-worksheets`.
+## Running
 
-Configuration files will be stored in `$CODALAB_HOME`, which by default is `~/.codalab`.
+The basic command to run CodaLab is `./docker/service/start-service.sh` 
+There are several ways to configure the service, mostly using environment variables.
 
-## Install packages
+These are listed below:
 
-Make sure you have the dependencies (Python 2.7 and virtualenv). If you're
-running Ubuntu 16.04, you can just install them:
+### Codalab version to run
 
-    sudo apt-get install -y python2.7 python2.7-dev python-virtualenv
+The version being run is determined by the `CODALAB_VERSION` environment variable.
+If the variable isn't set, `latest` is used, which should be the latest release of CodaLab.
+You can set this variable to values like `0.3.0` to use older versions.
 
-Install node.js for the website:
+**Running locally modified versions:**
 
-    sudo apt-get install -y npm nodejs-legacy
+You can build the Docker images from the local codebase.
+To do so, append the `-b` or `--build` flag to `start-service.sh`. This builds docker images using
+your local code and tags the images with `$CODALAB_VERSION`. Make sure to set the `CODALAB_VERSION`
+variable to something meaningful as your local images will be tagged with that.
 
-Install MySQL for the backend:
+### Admin user configuration
 
-    sudo apt-get install -y mysql-server libmysqlclient-dev
+The admin user credentials are determined by the following environment variables:
 
-[Install Docker](Installing-Docker) so that you can run commands (instructions in the link).
+* `CODALAB_ROOT_USER [codalab]`
+* `CODALAB_ROOT_PWD [testpassword]`
 
-Now, run the setup scripts to install the necessary
-packages (in user space):
+### Filesystem mount configuration
 
-    (cd $HOME && ./setup.sh server && ./setup.sh frontend)
+The service mounts certain files to your local filesystem for persistence. You can configure
+where these are located. Note that since these files are written by the Docker container, they will
+be owned by `root`, not your user account.
 
+* `CODALAB_SERVICE_HOME [/var/lib/codalab/home/]`: Where backend config and state files are stored
+* `CODALAB_BUNDLE_STORE [/var/lib/codalab/bundles/]`: Where the bundle data is stored (bulk of storage)
+* `CODALAB_MYSQL_MOUNT [/var/lib/codalab/mysql/]`: Where the database files are stored
 
-Activate the virtualenv created in the CLI repo folder for ease of use
+### Database configuration
 
-    source $HOME/venv/bin/activate
+The following can be configured for the database, as you might want more secure
+passwords for serious deployments [default values in square brackets]:
+* `CODALAB_MYSQL_ROOT_PWD [mysql_root_pwd]`: Password of the `root` user for the database
+* `CODALAB_MYSQL_USER [bundles_user]`: Username of the Codalab user for the database
+* `CODALAB_MYSQL_PWD [mysql_pwd]`: Password of the Codalab user for the database
 
-If you use another shell like `zsh` or `fish` use:
+### Port configuration
 
-    source $HOME/venv/bin/activate.fish|zsh
+Codalab uses some ports internally but these are exposed to your host machine in case you need them.
+You shouldn't need to modify these unless these ports are not free, in which case you can use any port
+you'd like for them.
 
-Activating the virtualenv appends the recently install codalab binaries to your PATH so you do not need to invoke `codalab/bin/cl` every time you want to use the Codalab CLI. If for some reason you cannot activate the virtualenv, just replace all the calls to `cl` or `cl-worker` with `$HOME/codalab/bin/cl` and `$HOME/codalab/bin/cl-worker` respectively.
+* `CODALAB_REST_PORT [2900]`: Port where the rest server listens (and where the CLI should talk to)
+* `CODALAB_FRONTEND_PORT [2700]`: Port where react frontend is served
+* `CODALAB_MYSQL_PORT [3306]`: Port where the MySQL DB binds to on `localhost`
 
-## Configure the database
+### Worker configuration
 
-CodaLab uses a MySQL database to store all the bundle
-information.
+By default only the backend infrastructure of Codalab is brought up, but you can also start one
+Codalab worker to run jobs locally on your machine.
 
-Type 
+To start a worker, append the `-w` or `--worker` flag to `start-service.sh`.
 
-    sudo mysql -u root -p
+There are a few worker related environment variables that can be configured:
 
-and at the MySQL prompt type the following to create a `codalab` user and a
-`codalab_bundles` database:
+* `CODALAB_WORKER_DIR [/var/lib/codalab/worker-dir/]`: Where the worker state files and local files are stored
+* `CODALAB_WORKER_NETWORK_NAME [codalab-worker-network]`: Name for the Docker network that includes the worker Docker container and the Docker containers of all the runs running at the time.
 
-    CREATE USER 'codalab'@'localhost' IDENTIFIED BY '<password>';
-    CREATE DATABASE codalab_bundles;
-    GRANT ALL ON codalab_bundles.* TO 'codalab'@'localhost';
+## Configuration cheat sheet
 
-Configure CodaLab to use the database:
+The `start-service.sh` script has the following options:
 
-    cl config server/engine_url mysql://codalab:<password>@localhost:3306/codalab_bundles
+Here's a comprehensive list of environment variables you can set, their explanation,
+and default values:
 
-## Configure email service
+* `CODALAB_MYSQL_ROOT_PWD`: Root password for the database (`mysql_root_pwd`) 
+* `CODALAB_MYSQL_USER`: MYSQL username for the Codalab MYSQL client (`bundles_user`) 
+* `CODALAB_MYSQL_PWD`: MYSQL password for the Codalab MYSQL client (`mysql_pwd`) 
+* `CODALAB_ROOT_USER`: Codalab username for the Codalab admin user (`codalab`) 
+* `CODALAB_ROOT_PWD`: Codalab password for the Codalab admin user (`testpassword`) 
+* `CODALAB_SERVICE_HOME`: Path on the host machine to store home directory of the Codalab server (`/var/lib/codalab/home/`) 
+* `CODALAB_BUNDLE_STORE`: Path on the host machine to store Codalab bundle contents (`/var/lib/codalab/bundles/`) 
+* `CODALAB_MYSQL_MOUNT`: Path on the host machine to store MYSQL data files of the Codalab database (`/var/lib/codalab/mysql/`) 
+* `CODALAB_WORKER_DIR`: Path on the host machine to store Codalab worker working files, used if worker is specified (`/var/lib/codalab/worker-dir/`) 
+* `CODALAB_WORKER_NETWORK_NAME`: Name for the docker network that includes the worker and all the container docker networks (codalab_worker_network) 
+* `CODALAB_REST_PORT`: Port for the REST server to listen on (`2900`) 
+* `CODALAB_FRONTEND_PORT`: Port for the frontend server to listen on (`2700`) 
+* `CODALAB_MYSQL_PORT`: Port for the MYSQL database to bind on the host (`3306`) 
+* `CODALAB_VERSION`: Version of Codalab to bring up and tag to use if --build option given (`latest`) 
+  
 
-To allow users to register and receive email from your CodaLab server, you
-should specify where email will be sent from:
+Here's a list of arguments you can pass to control which services are brought up:
 
-    cl config email/host <host>
-    cl config email/user <username>
-    cl config email/password <password>
-
-One option is to [SendGrid](https://sendgrid.com).  Google doesn't let you use
-gmail in this way, unfortunately.  If you don't do this, then the emails will
-be printed to the console, and you (as the administrator) will have to relay
-that information to users.
-
-Separately, notifications/errors will be sent to an admin email address, which
-you can specify as follows:
-
-    cl config admin-email <email>
-
-## Configure the workers
-
-Workers actually execute the commands to run bundles.  First, [install
-docker](Installing-Docker).
-
-Then create the root `codalab` user as follows, who can run bundles on behalf
-of all users:
-
-    cd $HOME && scripts/create-root-user.py
-
-Create a file `$CODALAB_HOME/root.password` with `codalab` on the first line
-and the password on the second:
-
-    codalab
-    <password>
-
-Make sure this file is only accessible to you:
-
-    chmod 600 $CODALAB_HOME/root.password
-
-If you want your workers to support jobs that use NVIDIA GPUs (e.g. CUDA, cuDNN, etc.), you should install the `nvidia-docker` plugin on your machine as well. 
-Instructions for installation are found here:
-https://github.com/NVIDIA/nvidia-docker 
-
-## Start NGINX
-
-We use NGINX to put all CodaLab servers (website, bundle service) behind one
-endpoint.
-
-The `codalab-worksheets` repo comes with a `nginx.conf` file that provides a basic nginx config for running the 
-frontend Web server and the REST server.
-
-This file is set to listen on port 80, but for local development purposes you might want to change that to port 8080 for example.
-
-Please get in touch with us if you have a more advanced use case.
-
-Also note that we're planning a release within the next two months of a Dockerized deployment that will automatically set up nginx and mysql for you.
-
-Follow the instructions below corresponding to your installation, which will guide you through
-how to install NGINX and to point it at the Codalab `nginx.conf`. **Make sure
-that you install at least version 1.7.x!**
-
-#### Ubuntu 
-By default, `apt-get` on Ubuntu may install a version of NGINX older than 0.7.x. Follow these instructions to ensure that you have the latest stable version ([source](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/#ubuntu-ppa)).
-
-    sudo -s
-    nginx=stable # use nginx=development for latest development version
-    add-apt-repository ppa:nginx/$nginx
-    apt-get update
-    apt-get install nginx
-
-The easiest way to get nginx running is to add the line 
-
-    include $HOME/codalab/nginx.conf
-
-to the `http` block of `/etc/nginx/nginx.conf`
-
-#### Mac using Homebrew
-
-    brew install nginx
-    cd $HOME
-    sudo ln -sf $PWD/nginx.conf /usr/local/etc/nginx/servers/codalab.conf
-    sudo nginx -s reload
-
-#### Mac using MacPorts
-
-    sudo /opt/local/bin/port install nginx
-    cd $HOME
-    sudo ln -sf $PWD/nginx.conf /opt/local/etc/nginx/codalab.conf
-
-Make NGINX use that file by editing `/opt/local/etc/nginx/nginx.conf` and adding the following into the `http` section:
-
-    include /opt/local/etc/nginx/codalab.conf;
-
-Restart:
-
-    sudo /opt/local/bin/port unload nginx
-    sudo /opt/local/bin/port load nginx
-
-## Start CodaLab services
-
-Now, having configured everything, we are ready to launch CodaLab.  The CodaLab
-deployment actually consists of six processes.
-
-_**Recommendation**_: Start each of the processes below in a separate window inside
-[Tmux](https://github.com/tmux/tmux).  Press Ctrl+C to kill
-any of the processes (though you might want to do this with some care).
-
-### Step 1: Start the website
-
-This is the React app that serves HTML and Javascript, but relies on the
-backend for data.
-
-    cd $HOME/frontend
-    serve -s build -l 2700
-
-### Step 2: Start the API service
-
-The worksheets API service provides the `/rest` endpoints which power the website, the
-CLI, and any third-party applications.
-
-    cl server
-
-### Step 3: Start the the bundle manager
-
-The bundle manager checks for bundles that need to be run (in the `staged`
-state) and schedules them onto workers:
-
-    cl bundle-manager
-
-### Step 4: Start a worker
-
-You can run 
-
-    cl-worker --server http://localhost:2900 --password $CODALAB_HOME/root.password --verbose
-
-### Step 5: Start the monitoring script (optional)
-
-This script backs up the database periodically and does basic sanity checks
-(tries to run jobs) to make sure that everything is behaving properly:
-
-    cd $HOME
-    ./monitor.py
-
-## Create initial worksheets
-
-Create the default worksheets and populate with initial content:
-
-    cl new home
-    cl new dashboard
+* `-b --build`: Build docker images first 
+* `-w --worker`: Start a CodaLab worker as well 
+* `-t --test`: Run tests as well, fail if tests fail 
+* `-h --help`: get usage help 
+* `-s --stop`: Just stop the service 
 
 ## Test it out
 
-Navigate to [http://localhost](http://localhost) (or whatever port you configured nginx to listen on).
+Navigate to [http://localhost](http://localhost).
+
 Try signing up for an account, creating some worksheets and bundles.
 
 Try out the CLI:
