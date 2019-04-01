@@ -21,7 +21,14 @@ Make sure you have the source code:
 
 ## Running
 
-The basic command to run CodaLab is `./docker/service/start-service.sh` 
+The basic command to run CodaLab is 
+
+    ./docker/service/start-service.sh
+
+**NOTE:** If you haven't set up an instance before, there are some initialization steps that need to be done, which you can add with the `-i` or `--init` flag to the above command:
+
+    ./docker/service/start-service.sh -i
+
 There are several ways to configure the service, mostly using environment variables.
 
 These are listed below:
@@ -38,6 +45,8 @@ You can build the Docker images from the local codebase.
 To do so, append the `-b` or `--build` flag to `start-service.sh`. This builds docker images using
 your local code and tags the images with `$CODALAB_VERSION`. Make sure to set the `CODALAB_VERSION`
 variable to something meaningful as your local images will be tagged with that.
+
+    ./docker/service/start-service.sh -b
 
 ### Admin user configuration
 
@@ -70,6 +79,7 @@ Codalab uses some ports internally but these are exposed to your host machine in
 You shouldn't need to modify these unless these ports are not free, in which case you can use any port
 you'd like for them.
 
+* `CODALAB_HTTP_PORT [80]`: Port where the nginx server listens (and routes rest requests to rest server and frontend to the react server)
 * `CODALAB_REST_PORT [2900]`: Port where the rest server listens (and where the CLI should talk to)
 * `CODALAB_FRONTEND_PORT [2700]`: Port where react frontend is served
 * `CODALAB_MYSQL_PORT [3306]`: Port where the MySQL DB binds to on `localhost`
@@ -79,7 +89,9 @@ you'd like for them.
 By default only the backend infrastructure of Codalab is brought up, but you can also start one
 Codalab worker to run jobs locally on your machine.
 
-To start a worker, append the `-w` or `--worker` flag to `start-service.sh`.
+To start a worker, append the `-w` or `--worker` flag to `start-service.sh`:
+    
+    ./docker/service/start-service.sh -w
 
 There are a few worker related environment variables that can be configured:
 
@@ -102,7 +114,8 @@ and default values:
 * `CODALAB_BUNDLE_STORE`: Path on the host machine to store Codalab bundle contents (`/var/lib/codalab/bundles/`) 
 * `CODALAB_MYSQL_MOUNT`: Path on the host machine to store MYSQL data files of the Codalab database (`/var/lib/codalab/mysql/`) 
 * `CODALAB_WORKER_DIR`: Path on the host machine to store Codalab worker working files, used if worker is specified (`/var/lib/codalab/worker-dir/`) 
-* `CODALAB_WORKER_NETWORK_NAME`: Name for the docker network that includes the worker and all the container docker networks (codalab_worker_network) 
+* `CODALAB_WORKER_NETWORK_NAME`: Name for the docker network that includes the worker and all the container docker networks (codalab_worker_network)
+* `CODALAB_HTTP_PORT`: Port for the nginx server to listen on and route to the other components (`80`) 
 * `CODALAB_REST_PORT`: Port for the REST server to listen on (`2900`) 
 * `CODALAB_FRONTEND_PORT`: Port for the frontend server to listen on (`2700`) 
 * `CODALAB_MYSQL_PORT`: Port for the MYSQL database to bind on the host (`3306`) 
@@ -119,6 +132,10 @@ Here's a list of arguments you can pass to control which services are brought up
 
 ## Test it out
 
+For example build with your local changes, for first time use, and add a worker:
+
+    ./docker/service/start-service.sh -i -b -w
+
 Navigate to [http://localhost](http://localhost).
 
 Try signing up for an account, creating some worksheets and bundles.
@@ -126,5 +143,18 @@ Try signing up for an account, creating some worksheets and bundles.
 Try out the CLI:
 
     cl run date -t
+
+## Stopping everything
+
+You can individually stop the docker containers, but the `-s` or `--stop` flag stops all the containers for you:
+
+    ./docker/service/start-service.sh -s
+
+## Running tests
+
+The `-t` or `--test` flag also runs a test suite against the Codalab instance. Note that this requires the `MySQL-python` package to be installed locally, and it also installs the codalab CLI locally on your machine with several of its dependencies. Make sure to start a worker as well with the `-w` flag so the test runs may go through:
+
+    ./docker/service/start-service.sh -w -t
+
 
 That's it!
