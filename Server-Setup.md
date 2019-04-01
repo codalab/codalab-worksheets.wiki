@@ -13,7 +13,7 @@ If you'd like to deploy on Mac or Windows and run into issues, feel free to let 
 are not fully supported at the moment.
 
 * [docker](https://docs.docker.com/install/) version 17.12.0+
-* [docker-compose](https://docs.docker.com/compose/install/) version 17.06.0+
+* [docker-compose](https://docs.docker.com/compose/install/) version 1.18.0+
 
 Make sure you have the source code:
     
