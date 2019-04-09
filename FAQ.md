@@ -14,6 +14,13 @@ CodaLab runs all run bundles in Docker containers. See our [article about specif
 
 You can use `cl uinfo` to find out how much disk space you have left.  To find out which bundles are taking the most space, you can check "My Dashboard" or type `cl search .mine size=.sort-`.
 
+### How do I reduce the amount of disk usage?
+
+If you have used up your disk quota and want to reduce your disk usage, here are a few tips:
+- Make sure that you don't have unused bundles lying around.  Type `cl search .mine size=.sort-` to find the largest bundles.  Note that some of these bundles might be floating (not showing up on any worksheet).
+- If you have intermediate bundles whose contents you don't need, you can use `cl rm -d <bundle>` to delete only the contents of the bundle but keep the metadata.  This way, you keep the provenance and can regenerate this bundle in the future.
+- If there are selected files that you wish to keep in a bundle, you can use `cl make <bundle>/<important-file>` to make a new bundle that only has a copy of the desired file and then you can do `cl rm -d <bundle>` to remove all the other files in that bundle.
+
 ## Common Errors
 
 ### I upgraded CodaLab and now I'm getting an error like: `ValueError: unknown url type: local/rest/worksheets?specs=%2F`
