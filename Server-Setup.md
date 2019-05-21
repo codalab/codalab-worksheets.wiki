@@ -1,11 +1,11 @@
 It's very easy to run your own instance of CodaLab Worksheets!
 You may want to do this if you'd like to tightly integrate CodaLab with your computational resources
-or want to fully locally explore its features.
+or want to locally explore its features.
 
 We package a helper script that orchestrates a full CodaLab server on your machine in our GitHub repo.
 This script uses Docker to bring up all the necessary components.
 
-## Requirements
+# Requirements
 
 All you need is a version of Docker and docker-compose compatible with docker-compose file version 3.5
 Note that while Docker/docker-compose should work cross-platform, we only test deployment on Ubuntu.
@@ -19,142 +19,196 @@ Make sure you have the source code:
     
     git clone https://github.com/codalab/codalab-worksheets
 
-## Running
+# Running
 
-The basic command to run CodaLab is 
+The basic command to start the CodaLab Service is 
 
-    ./docker/service/start-service.sh
+    ./codalab_service.py start
 
-**NOTE:** If you haven't set up an instance before, there are some initialization steps that need to be done, which you can add with the `-i` or `--init` flag to the above command:
+**NOTE:** If you haven't set up an instance before, there are some initialization steps that need to be done, which you can add with the `-i` or `--initial-config` flag to the above command:
 
-    ./docker/service/start-service.sh -i
+    ./codalab_service.py start -i
 
-There are several ways to configure the service, mostly using environment variables.
+## Configuration
 
-These are listed below:
+The `start` command takes a lot of options that let you configure your instance. Refer to `./codalab_service.py start --help` for a full list of arguments. The important ones are outlined below:
 
-### Codalab version to run
+* `-w / --start-worker` [False]: Also start a Worker to run jobs on this machine 
+* `--worker-dir` [`<repository root>/codalab-worker-scratch`]: Where to store temporary worker files. These need to stay on your filesystem due to Docker limitations.
+* `-i / --initial-config` [False]: Run the one-time initialization script to create the root user and the home and dashboard worksheets
+* `--codalab-user` [codalab]: Username for the Codalab admin account
+* `--codalab-password` [codalab]: Password for the Codalab admin account
+* `--http-port` [80]: Port for the HTTP server to listen on, you should change this if port 80 is busy on your machine
+* `--rest-port` [None]: If specified, opens up the REST endpoint to the host on this port. Recommended value is 2900 if you're planning to run CLIs against this instance
 
-The version being run is determined by the `CODALAB_VERSION` environment variable.
-If the variable isn't set, `latest` is used, which should be the latest release of CodaLab.
-You can set this variable to values like `0.3.0` to use older versions.
+Further tips about setting these values are outlined in the **Productionizing** section below.
 
-**Running locally modified versions:**
+## Choosing and Building Images
 
-You can build the Docker images from the local codebase.
-To do so, append the `-b` or `--build` flag to `start-service.sh`. This builds docker images using
-your local code and tags the images with `$CODALAB_VERSION`. Make sure to set the `CODALAB_VERSION`
-variable to something meaningful as your local images will be tagged with that.
+The script runs Codalab services by using particular Docker images that come with the Codalab packages installed on them. Normally we publish public image releases on [Dockerhub](https://hub.docker.com/u/codalab) for each version with the version as the tag of the image. Furthermore the latest released versions are always tagged with the `latest` tag.
 
-    ./docker/service/start-service.sh -b
+When you bring up the Codalab service using this script, you can either choose one of these versions, or build the Docker images locally using your local version of the codebase and use those locally built images. By default, the script uses the `latest` version, pulling these images from Dockerhub before bringing up the service.
 
-### Admin user configuration
+You can use a different version by using the `-v / --version` option. Please make sure docker images with the given version are found on Dockerhub.
 
-The admin user credentials are determined by the following environment variables:
+### Building Locally
 
-* `CODALAB_ROOT_USER [codalab]`
-* `CODALAB_ROOT_PWD [testpassword]`
+You can build images using the `build` command like so:
 
-### Filesystem mount configuration
+    ./codalab_service.py build -v local
 
-The service mounts certain files to your local filesystem for persistence. You can configure
-where these are located. Note that since these files are written by the Docker container, they will
-be owned by `root`, not your user account.
+You can then use this version when starting the service:
 
-* `CODALAB_SERVICE_HOME [/var/lib/codalab/home/]`: Where backend config and state files are stored
-* `CODALAB_BUNDLE_STORE [/var/lib/codalab/bundles/]`: Where the bundle data is stored (bulk of storage)
-* `CODALAB_MYSQL_MOUNT [/var/lib/codalab/mysql/]`: Where the database files are stored
+    ./codalab_service.py start -v local
 
-### Database configuration
-
-The following can be configured for the database, as you might want more secure
-passwords for serious deployments [default values in square brackets]:
-* `CODALAB_MYSQL_ROOT_PWD [mysql_root_pwd]`: Password of the `root` user for the database
-* `CODALAB_MYSQL_USER [bundles_user]`: Username of the Codalab user for the database
-* `CODALAB_MYSQL_PWD [mysql_pwd]`: Password of the Codalab user for the database
-
-### Port configuration
-
-Codalab uses some ports internally but these are exposed to your host machine in case you need them.
-You shouldn't need to modify these unless these ports are not free, in which case you can use any port
-you'd like for them.
-
-* `CODALAB_HTTP_PORT [80]`: Port where the nginx server listens (and routes rest requests to rest server and frontend to the react server)
-* `CODALAB_REST_PORT [2900]`: Port where the rest server listens (and where the CLI should talk to)
-* `CODALAB_FRONTEND_PORT [2700]`: Port where react frontend is served
-* `CODALAB_MYSQL_PORT [3306]`: Port where the MySQL DB binds to on `localhost`
-
-### Worker configuration
-
-By default only the backend infrastructure of Codalab is brought up, but you can also start one
-Codalab worker to run jobs locally on your machine.
-
-To start a worker, append the `-w` or `--worker` flag to `start-service.sh`:
+As a convenience, the `start` command has a `-b / --build-locally` flag that builds the given version locally first:
     
-    ./docker/service/start-service.sh -w
+    ./codalab_service.py start -b -v local
 
-There are a few worker related environment variables that can be configured:
+# Developing Locally
 
-* `CODALAB_WORKER_DIR [/var/lib/codalab/worker-dir/]`: Where the worker state files and local files are stored
-* `CODALAB_WORKER_NETWORK_NAME [codalab-worker-network]`: Name for the Docker network that includes the worker Docker container and the Docker containers of all the runs running at the time.
+## Building
 
-## Configuration cheat sheet
+If you're actively developing and want to test your changes, use the `-d / --dev` flag to build/use a version of the front end docker image that mounts the repository and live propagates your edits.
 
-The `start-service.sh` script has the following options:
+If you're making back end changes, the same functionality is not yet supported and you need to rebuild the relevant Docker image after each change. To reduce build times, only rebuild the images that were changed by specifying the image like so:
 
-Here's a comprehensive list of environment variables you can set, their explanation,
-and default values:
+    ./codalab_service.py build server -d -v local
+    ./codalab_service.py build worker -d -v local
 
-* `CODALAB_MYSQL_ROOT_PWD`: Root password for the database (`mysql_root_pwd`) 
-* `CODALAB_MYSQL_USER`: MYSQL username for the Codalab MYSQL client (`bundles_user`) 
-* `CODALAB_MYSQL_PWD`: MYSQL password for the Codalab MYSQL client (`mysql_pwd`) 
-* `CODALAB_ROOT_USER`: Codalab username for the Codalab admin user (`codalab`) 
-* `CODALAB_ROOT_PWD`: Codalab password for the Codalab admin user (`testpassword`) 
-* `CODALAB_SERVICE_HOME`: Path on the host machine to store home directory of the Codalab server (`/var/lib/codalab/home/`) 
-* `CODALAB_BUNDLE_STORE`: Path on the host machine to store Codalab bundle contents (`/var/lib/codalab/bundles/`) 
-* `CODALAB_MYSQL_MOUNT`: Path on the host machine to store MYSQL data files of the Codalab database (`/var/lib/codalab/mysql/`) 
-* `CODALAB_WORKER_DIR`: Path on the host machine to store Codalab worker working files, used if worker is specified (`/var/lib/codalab/worker-dir/`) 
-* `CODALAB_WORKER_NETWORK_NAME`: Name for the docker network that includes the worker and all the container docker networks (codalab_worker_network)
-* `CODALAB_HTTP_PORT`: Port for the nginx server to listen on and route to the other components (`80`) 
-* `CODALAB_REST_PORT`: Port for the REST server to listen on (`2900`) 
-* `CODALAB_FRONTEND_PORT`: Port for the frontend server to listen on (`2700`) 
-* `CODALAB_MYSQL_PORT`: Port for the MYSQL database to bind on the host (`3306`) 
-* `CODALAB_VERSION`: Version of Codalab to bring up and tag to use if --build option given (`latest`) 
-  
+You can then start the service and the new images will be used:
 
-Here's a list of arguments you can pass to control which services are brought up:
+    ./codalab_service.py start -d -v local
 
-* `-b --build`: Build docker images first 
-* `-w --worker`: Start a CodaLab worker as well 
-* `-t --test`: Run tests as well, fail if tests fail 
-* `-h --help`: get usage help 
-* `-s --stop`: Just stop the service 
+## Testing
 
-## Test it out
+You can use the `test` command to test the local instance like so:
 
-For example build with your local changes, for first time use, and add a worker:
+    ./codalab_service.py test <tests>
 
-    ./docker/service/start-service.sh -i -b -w
+Where `<tests>` can be any of the tests defined in the test suite or `all`. For a full list of tests, run
+    
+    ./codalab_service.py test --help
 
-Navigate to [http://localhost](http://localhost).
+There's a convenience option for starting a service and immediately running tests on it:
 
-Try signing up for an account, creating some worksheets and bundles.
+    ./codalab_service.py start -w -t
 
-Try out the CLI:
+(Note that you should probably start a worker if you're testing since tests need workers to run bundles)
 
-    cl run date -t
+Finally, the most likely usage in a local development scenario is:
 
-## Stopping everything
+    ./codalab_service.py start -b -d -w -t -v local
 
-You can individually stop the docker containers, but the `-s` or `--stop` flag stops all the containers for you:
+This command: 
+* `-b`: Builds the images
+* `-d`: In dev mode
+* `-w`: Starts a worker
+* `-t`: Runs tests
+* `-v local`: Using the version tag `local` to avoid confusion
 
-    ./docker/service/start-service.sh -s
+# Productionizing
 
-## Running tests
+If you want to  expose the instance to a larger set of users, there are a couple details to pay attention to:
 
-The `-t` or `--test` flag also runs a test suite against the Codalab instance. Note that this requires the `MySQL-python` package to be installed locally, and it also installs the codalab CLI locally on your machine with several of its dependencies. Make sure to start a worker as well with the `-w` flag so the test runs may go through:
+## Persistent Storage
 
-    ./docker/service/start-service.sh -w -t
+By default data files are stored in ephemeral Docker volumes. It's a good idea to store Codalab data on a persistent location on your host machine's disk if you're running real workflows on it. Here are a few configuration options you might want to set for a real-use persistent instance:
 
+* `--codalab-home`: Path to store server configuration and bundle data files.
+* `--mysql-mount`: Path to store DB configuration and data files.
+* `--worker-dir`: Path to store worker configuration and temporary data files.
+* `--bundle-store`: [EXPERIMENTAL] Another path to store bundle data. You can add as many of these as possible and bundle data will be distributed evenly across these paths. Good for when you mount multiple disks to distribute bundle data. WARNING: This is not fully supported and tested yet, but support is under development
 
-That's it!
+## Security and Credentials
+
+By default a lot of credentials are set to unsafe defaults. Here's a list of all credential options:
+
+* `--codalab-username` [codalab]: Username of the admin account on the CodaLab platform
+* `--codalab-password` [codalab]: Password of the admin account on the CodaLab platform
+* `--mysql-root-password` [codalab]: Root password for the MYSQL database.
+* `--mysql-user` [codalab]: MYSQL username for the CodaLab account on the MYSQL database
+* `--mysql-password` [codalab]: MYSQL password for the CodaLab account on the MYSQL database
+
+### SSL
+
+By default the web interface is served over HTTP. If you have certificates for your domain, you can serve over HTTPS as well. To do so:
+
+1. Ensure you have the certificate and key files in a path accessible to the service
+2. Set the following options when starting the CodaLab service:
+
+    * `--use-ssl`: If specified, use SSL
+    * `--ssl-cert-file`: Path to the certificate file
+    * `--ssl-key-file`: Path to the key file
+3. And now, the web service will be served over Port 443 using SSL
+
+## Ports to be exposed
+
+Normally the service exposes a minimal number of port outside the Docker network. However, if for whatever reason you want direct access to the individual ports of the services, you can expose these at host ports of your choosing. If you're expecting real usage, you **need** to expose the REST port for CLI's to work. 2900 is the default port for the CLI and it's recommended to use port 2900 for the REST endpoint if possible.
+
+* `--rest-port`: Port for REST API
+* `--http-port` [80]: Port to serve HTTP from
+* `--mysql-port`: Port to expose the MYSQL DB
+* `--frontend-port`: Port to serve the React front-end component over
+
+# Utilities and Multiple Instances
+
+## Utilities
+
+Service instances are by default named `codalab`. As a result if you list the running docker containers by running `docker ps`, you see a list like:
+
+* `codalab_rest-server_1`
+* `codalab_bundle-manager_1`
+* `codalab_frontend_1`
+* `codalab_mysql_1`
+* `codalab_worker_1`
+* `codalab_nginx_1`
+
+You can use regular docker commands to interact with these images (such as `docker logs` or `docker inspect` or even `docker exec`), but it is recommended to use our script to do things like stopping, fully bringing down or restarting the entire instance at once. For these, the following utility commands are provided:
+
+* `./codalab_service.py stop`: Stops (but doesn't clean up) any container for this instance
+* `./codalab_service.py down`: Fully brings down (including cleaning up networks and volumes) this instance
+* `./codalab_service.py restart`: Restarts this service
+* `./codalab_service.py logs [-f/--follow] [-t/--tail N]`: Prints logs of all services
+* `./codalab_service.py run [service] [cmd] [--no-root]`: Run the command `cmd` on the container that would normally be configured for the service `service` (one of `rest-server`, `bundle-manager`, `frontend`, `worker`, `mysql`, `nginx`) on a one-off docker container. Pass `--no-root` if you want to use the current user instead of root inside the container. Useful for one-off tasks and debugging issues.
+
+## Multiple Instances
+
+If for some reason you need to start more than one instance of the CodaLab service on the same machine, be careful about the following:
+
+* Use the `--instance-name` option with all commands: The default name is `codalab` but you should give other instances distinct names and use that argument any time you want to interact with that instance
+* Avoid disk mount clashing: If you're using host machine disk mounts to store data, make sure mountpoints are different for instances
+* Avoid port clashing: If you're exposing ports, make sure you set different ports for different instances, at the very least you need to configure the `http-port` of later instances to something other than `80`.
+
+# Advanced Configuration
+
+For less common use cases, you might want to get your feet wet in Docker and docker-compose and provide a custom docker-compose file to override our configurations. You can use the `--user-compose-file` option to include a custom docker-compose file that will override any configuration you want. To understand our `compose` setup, please look into the source of `codalab_service.py` and the docker-related files in the `./docker/` directory.
+
+## Configuration with Environment Variables
+
+Some of the options can be set via environment variables instead of command line options. This is useful for sensitive options like passwords, and also useful for setting local defaults instead of reusing long argument lists.
+
+Here's a list of options that can be configured via environment variables and the corresponding environment variable names:
+
+* `version             : CODALAB_VERSION`
+* `dev                 : CODALAB_DEV`
+* `user_compose_file   : CODALAB_USER_COMPOSE_FILE`
+* `start_worker        : CODALAB_START_WORKER`
+* `initial_config      : CODALAB_INITIAL_CONFIG`
+* `mysql_root_password : CODALAB_MYSQL_ROOT_PWD`
+* `mysql_user          : CODALAB_MYSQL_USER`
+* `mysql_password      : CODALAB_MYSQL_PWD`
+* `codalab_user        : CODALAB_ROOT_USER`
+* `codalab_password    : CODALAB_ROOT_PWD`
+* `codalab_home        : CODALAB_SERVICE_HOME`
+* `mysql_mount         : CODALAB_MYSQL_MOUNT`
+* `worker_dir          : CODALAB_WORKER_DIR`
+* `http_port           : CODALAB_HTTP_PORT`
+* `rest_port           : CODALAB_REST_PORT`
+* `frontend_port       : CODALAB_FRONTEND_PORT`
+* `mysql_port          : CODALAB_MYSQL_PORT`
+* `ssl_cert_file       : CODALAB_SSL_CERT_FILE`
+* `ssl_key_file        : CODALAB_SSL_KEY_FILE`
+
+This is it! 
+Feel free to let us know if you run into any issues with deployment!
