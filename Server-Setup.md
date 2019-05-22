@@ -51,11 +51,35 @@ When you bring up the Codalab service using this script, you can either choose o
 
 You can use a different version by using the `-v / --version` option. Please make sure docker images with the given version are found on Dockerhub.
 
+### List of Docker Images and Containers for the Service
+
+A full deployment of CodaLab Service consists of the following Docker containers running the associated images:
+
+Docker Container | Image Used                   | Purpose
+-----------------|------------------------------|-------------------------------------------------
+ rest-server     | `codalab/server:<version>`   | REST API endpoint
+ bundle-manager  | `codalab/server:<version>`   | bundle data and job scheduling
+ frontend        | `codalab/frontend:<version>` | Web frontend
+ mysql           | `mysql/mysql:5.53`           | Database
+ nginx           | `nginx:1.12.0`               | Nginx server to route to REST API and frontend
+ worker          | `codalab/worker:<version>`   | Worker that runs jobs
+
+Furthermore two more docker images are used by the worker:
+
+* `codalab/default-cpu:<version>`: Default job runtime environment for runs that don't use GPUs
+* `codalab/default-gpu:<version>`: Default job runtime environment for runs that use GPUs
+
 ### Building Locally
 
 You can build images using the `build` command like so:
 
     ./codalab_service.py build -v local
+
+Build command by default builds the `server`, `frontend` and `worker` images. To build the default runtime environment images as well, pass the `all` argument like following:
+
+    ./codalab_service.py build all -v local
+
+WARNING: Building runtime environment images may take up to an hour due to the number of packages that need to be downloaded and installed.
 
 You can then use this version when starting the service:
 
