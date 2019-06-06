@@ -39,7 +39,7 @@ The `start` command takes a lot of options that let you configure your instance.
 * `--codalab-user` [codalab]: Username for the Codalab admin account
 * `--codalab-password` [codalab]: Password for the Codalab admin account
 * `--http-port` [80]: Port for the HTTP server to listen on, you should change this if port 80 is busy on your machine
-* `--rest-port` [None]: If specified, opens up the REST endpoint to the host on this port. Recommended value is 2900 if you're planning to run CLIs against this instance
+* `--rest-port` [2900]: Opens up the REST endpoint to the host on this port.
 
 Further tips about setting these values are outlined in the **Productionizing** section below.
 
