@@ -17,7 +17,6 @@ interface.
 
 2. Install the CodaLab CLI:
 
-        pip install codalabworker
         pip install codalab
 
 3. To complete the configuration, type the following:
