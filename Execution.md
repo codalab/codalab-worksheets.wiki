@@ -96,7 +96,7 @@ If the default workers are full or do not satisfy your needs, one of the advanta
 
 **Step 2**. Start the worker:
 
-    cl-worker --server https://worksheets.codalab.org
+    cl-worker
 
 **Step 3**. To test your worker, simply start any run:
 
