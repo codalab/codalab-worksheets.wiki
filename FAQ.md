@@ -2,6 +2,10 @@
 
 The `staged` state means that the bundle is ready to run but it is waiting for appropriate resources to free up.  CodaLab has a limited set of machines available (we're offering it for free after all), so when there are a lot of people wanting to run jobs, you might have to wait a long time.  You can check out the [CodaLab status](https://worksheets.codalab.org/worksheets/0xa590fd1b68944a1a95c1c40c4931dc7b/) page to see where your jobs are in the queue.  If you'd like to run your job earlier, you can easily [attach your own compute workers](https://github.com/codalab/codalab-worksheets/wiki/Execution#running-your-own-worker), which you might want to do anyway if you have fancier GPUs, say.
 
+### What does `worker_offline` mean?
+
+This means that the worker that was running your job is unreachable.  This might mean that the worker crashed or that this is just a temporary state and the worker will come back.  If your bundle persists in this state for a few hours, then your run will probably unlikely come back.  In this case, you can try re-starting your job.  If your job continues to end up in the `worker_offline` state, then something must be wrong, and please contact us for assistance.
+
 ### How do I run my run bundle on a GPU?
 
 See our [article on running jobs that use GPUs](https://github.com/codalab/codalab-worksheets/wiki/Execution#running-jobs-that-use-gpus).
