@@ -2,6 +2,10 @@ For an introduction to CodaLab, check out our two-minute overview:
 
 [![CodaLab overview video](https://img.youtube.com/vi/WwFGfgf3-5s/hq3.jpg)](https://www.youtube.com/watch?v=WwFGfgf3-5s)
 
+To get started, clone the [examples](https://github.com/codalab/worksheets-examples) repository and walk
+through the material there.  If you find bugs or have feature
+requests, please file a [GitHub issue](https://github.com/codalab/codalab-worksheets/issues/new).
+
 ## **Why CodaLab Worksheets?**
 
 While there has been tremendous progress in machine learning, data science,
@@ -63,13 +67,3 @@ experiments and get out of your way.  It just maintains the dependency
 structure of your experiments and takes care of the actual execution.  A good
 analogy is Git, which maintains the revision history
 and gives you total freedom in terms of what to put in your repository.
-
-## **How do I learn more?**
-
-Clone the [examples](https://github.com/codalab/worksheets-examples) repository and walk
-through the material there.
-
-## **Where do I report bugs?**
-
-CodaLab is under active development.  If you find bugs or have feature
-requests, please file a [GitHub issue](https://github.com/codalab/codalab-worksheets/issues/new).
