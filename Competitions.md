@@ -14,6 +14,7 @@ The following competitions are hosted on CodaLab Worksheets ([rough Google query
 - [QANTA](https://pinafore.github.io/qanta-leaderboard/) [[instructions](https://worksheets.codalab.org/worksheets/0x2f5d8362ba434c578e455a6344513e9b/)]: question answering on Quizbowl
 - [KorQuAD](https://korquad.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0x7b06f2ebd0584748a3a281018e7d19b0/)]: Korean question answering
 - [RecipeQA](https://hucvl.github.io/recipeqa/) [[instructions](https://worksheets.codalab.org/worksheets/0x44226bd1e87546f1bdaea162090c4a7d/)]: multimodal comprehension of cooking recipes
+- [MRQA2019](https://mrqa.github.io/shared/) [[instructions](https://worksheets.codalab.org/worksheets/0x926e37ac8b4941f793bf9b9758cc01be/)]: question answering
 - [CMRC2018](https://hfl-rc.github.io/cmrc2018/submission/) [[instructions](https://worksheets.codalab.org/worksheets/0x96f61ee5e9914aee8b54bd11e66ec647)]: Chinese question answering
 - [SMP2018](https://smp2018ecdt.github.io/Leader-board/) [[instructions](https://worksheets.codalab.org/worksheets/0x1a7d7d33243c476984ff3d151c4977d4)]: Chinese dialogue
 - [Spider](https://yale-lily.github.io/spider) [[instructions](https://worksheets.codalab.org/worksheets/0x10cf3ba43d784d77a5fc62a50b96f1e2)]: semantic parsing
