@@ -9,6 +9,7 @@ The following competitions are hosted on CodaLab Worksheets:
 - [CoQA](https://stanfordnlp.github.io/coqa/): conversational question answering
 - [QuAC](https://quac.ai/): conversational question answering
 - [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
+- [RecipeQA](https://hucvl.github.io/recipeqa/): multimodal comprehension of cooking recipes
 - [HYPE](https://hype.stanford.edu/): image generation
 - [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/): chest x-ray interpretation
 - [MURA](https://stanfordmlgroup.github.io/competitions/mura/): bone x-ray interpretation
