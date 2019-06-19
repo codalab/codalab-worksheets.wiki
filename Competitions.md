@@ -9,6 +9,7 @@ The following competitions are hosted on CodaLab Worksheets ([Google query](http
 - [QAngaroo](http://qangaroo.cs.ucl.ac.uk/) [instructions](https://worksheets.codalab.org/worksheets/0x9acb78d24d454203ae197439130def65/): multi-hop question answering (WikiHop and MedHop)
 - [CoQA](https://stanfordnlp.github.io/coqa/): conversational question answering
 - [QuAC](https://quac.ai/): conversational question answering
+- [ShARC](https://sharc-data.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xcd87fe339fa2493aac9396a3a27bbae8/)]: conversational question answering
 - [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
 - [KorQuAD](https://korquad.github.io/): Korean question answering
 - [RecipeQA](https://hucvl.github.io/recipeqa/): multimodal comprehension of cooking recipes
