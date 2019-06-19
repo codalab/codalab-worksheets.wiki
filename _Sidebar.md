@@ -1,6 +1,5 @@
 * [Home](Home)
-* [5-minute Quickstart](Quickstart)
-* [Command-line Interface (CLI)](CLI-Basics)
+* [Examples](https://github.com/codalab/worksheets-examples)
 * [The CodaLab Workflow](Workflow)
 * [Executable Papers](Executable-Papers)
 * [CLI Reference](CLI-Reference)
