@@ -2,7 +2,7 @@ _This article is about hosting competitions on CodaLab **Worksheets**. To learn 
 
 # Active competitions
 
-The following competitions are hosted on CodaLab Worksheets ([Google query](https://www.google.com/search?q=codalab+submission+tutorial+code+site%3Aworksheets.codalab.org)):
+The following competitions are hosted on CodaLab Worksheets ([Google query](https://www.google.com/search?q=codalab+submission+leaderboard+site%3Aworksheets.codalab.org%2Fworksheets)):
 
 - [SQuAD](https://stanford-qa.com/) [[instructions](https://worksheets.codalab.org/worksheets/0x8212d84ca41c4150b555a075b19ccc05/)]: question answering
 - [HotpotQA](https://hotpotqa.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xa8718c1a5e9e470e84a7d5fb3ab1dde2/)]: multi-hop question answering
