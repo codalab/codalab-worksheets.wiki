@@ -4,10 +4,10 @@ _This article is about hosting competitions on CodaLab **Worksheets**. To learn 
 
 The following competitions are hosted on CodaLab Worksheets ([Google query](https://www.google.com/search?q=codalab+submission+tutorial+code+site%3Aworksheets.codalab.org)):
 
-- [SQuAD](https://stanford-qa.com/): question answering
-- [HotpotQA](https://hotpotqa.github.io/): multi-hop question answering
-- [QAngaroo](http://qangaroo.cs.ucl.ac.uk/) [instructions](https://worksheets.codalab.org/worksheets/0x9acb78d24d454203ae197439130def65/): multi-hop question answering (WikiHop and MedHop)
-- [CoQA](https://stanfordnlp.github.io/coqa/): conversational question answering
+- [SQuAD](https://stanford-qa.com/) [[instructions](https://worksheets.codalab.org/worksheets/0x8212d84ca41c4150b555a075b19ccc05/)]: question answering
+- [HotpotQA](https://hotpotqa.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xa8718c1a5e9e470e84a7d5fb3ab1dde2/)]: multi-hop question answering
+- [QAngaroo](http://qangaroo.cs.ucl.ac.uk/) [[instructions](https://worksheets.codalab.org/worksheets/0x9acb78d24d454203ae197439130def65/)]: multi-hop question answering (WikiHop and MedHop)
+- [CoQA](https://stanfordnlp.github.io/coqa/) [[instructions](: conversational question answering
 - [QuAC](https://quac.ai/): conversational question answering
 - [ShARC](https://sharc-data.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xcd87fe339fa2493aac9396a3a27bbae8/)]: conversational question answering
 - [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
