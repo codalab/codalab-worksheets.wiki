@@ -66,28 +66,10 @@ and gives you total freedom in terms of what to put in your repository.
 
 ## **How do I learn more?**
 
-The best place to start is to clone the [examples and
-tutorials](https://github.com/codalab/worksheets-examples) repository and walk
-through the material there.  The links below are good more for reference.
-
-* [Quickstart](Quickstart): learn how to create bundles and worksheets (start here).
-* [CLI Basics](CLI-Basics): learn how to use CodaLab from the comfort of your own shell.
-* [Workflow](Workflow): learn how to use CodaLab in your daily research.
-* [Executable Papers](Executable-Papers): learn how to put your research paper on CodaLab.
-* [CLI Reference](CLI-Reference): learn how to be an expert CodaLab user.
-* [Worksheet Markdown](Worksheet-Markdown): learn how to display tables of results and images in your worksheet.
-* [Execution](Execution): learn how bundles are executed in docker.
-* [Server Setup](Server-Setup): if you want to run a CodaLab server for your own group.
-* [REST API Reference](https://github.com/codalab/codalab-cli/blob/master/docs/rest.md): develop your own application against our REST API
-* [Latest Features](Latest-Features): what features have been recently added CodaLab lately?
-* [Worksheet Examples](https://worksheets.codalab.org/rest/worksheets/?name=home): from the official CodaLab server.
-* [Competitions](Competitions): host your own machine learning competition on CodaLab.
-* [About](About): who's behind CodaLab?
+Clone the [examples](https://github.com/codalab/worksheets-examples) repository and walk
+through the material there.
 
 ## **Where do I report bugs?**
 
 CodaLab is under active development.  If you find bugs or have feature
-requests, please file a GitHub issue:
-
-- [for the website](https://github.com/codalab/codalab-worksheets/issues/new)
-- [for the command-line interace](https://github.com/codalab/codalab-cli/issues/new)
+requests, please file a [GitHub issue](https://github.com/codalab/codalab-worksheets/issues/new).
