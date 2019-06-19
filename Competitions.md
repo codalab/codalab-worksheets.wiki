@@ -1,5 +1,18 @@
 _This article is about hosting competitions on CodaLab **Worksheets**. To learn more about CodaLab **Competitions**, which is an affiliated project built on a separate stack, check out the [Competitions Wiki](https://github.com/codalab/codalab-competitions/wiki)._
 
+# Active competitions
+
+The following competitions are hosted on CodaLab Worksheets:
+
+- [SQuAD](https://stanford-qa.com/): question answering
+- [HotpotQA](https://hotpotqa.github.io/): question answering with multiple steps of reasoning
+- [CoQA](https://stanfordnlp.github.io/coqa/): conversational question answering
+- [QuAC](https://quac.ai/): conversational question answering
+- [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
+- [HYPE](https://hype.stanford.edu/): image generation
+- [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/): chest x-ray interpretation
+- [MURA](https://stanfordmlgroup.github.io/competitions/mura/): bone x-ray interpretation
+
 # Hosting a competition
 
 The job execution and provenance facilities of CodaLab Worksheets enable a wide variety of applications in computational experimentation, including hosting competitions on machine learning tasks.
