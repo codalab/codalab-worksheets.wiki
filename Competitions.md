@@ -11,6 +11,7 @@ The following competitions are hosted on CodaLab Worksheets:
 - [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
 - [KorQuAD](https://korquad.github.io/): Korean question answering
 - [RecipeQA](https://hucvl.github.io/recipeqa/): multimodal comprehension of cooking recipes
+- [COIN](https://coinnlp.github.io/): commonsense inference
 - [HYPE](https://hype.stanford.edu/): image generation
 - [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/): chest x-ray interpretation
 - [MURA](https://stanfordmlgroup.github.io/competitions/mura/): bone x-ray interpretation
