@@ -7,16 +7,16 @@ The following competitions are hosted on CodaLab Worksheets ([Google query](http
 - [SQuAD](https://stanford-qa.com/) [[instructions](https://worksheets.codalab.org/worksheets/0x8212d84ca41c4150b555a075b19ccc05/)]: question answering
 - [HotpotQA](https://hotpotqa.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xa8718c1a5e9e470e84a7d5fb3ab1dde2/)]: multi-hop question answering
 - [QAngaroo](http://qangaroo.cs.ucl.ac.uk/) [[instructions](https://worksheets.codalab.org/worksheets/0x9acb78d24d454203ae197439130def65/)]: multi-hop question answering (WikiHop and MedHop)
-- [CoQA](https://stanfordnlp.github.io/coqa/) [[instructions](: conversational question answering
-- [QuAC](https://quac.ai/): conversational question answering
+- [CoQA](https://stanfordnlp.github.io/coqa/) [[instructions](https://github.com/stanfordnlp/coqa-baselines/blob/master/codalab.md)]: conversational question answering
+- [QuAC](https://quac.ai/) [[instructions](https://worksheets.codalab.org/worksheets/0x6c09e167a1884d359b171e13b80b95d3/)]: conversational question answering
 - [ShARC](https://sharc-data.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0xcd87fe339fa2493aac9396a3a27bbae8/)]: conversational question answering
-- [QANTA](https://pinafore.github.io/qanta-leaderboard/): question answering on Quizbowl
-- [KorQuAD](https://korquad.github.io/): Korean question answering
-- [RecipeQA](https://hucvl.github.io/recipeqa/): multimodal comprehension of cooking recipes
+- [QANTA](https://pinafore.github.io/qanta-leaderboard/) [[instructions](https://worksheets.codalab.org/worksheets/0x2f5d8362ba434c578e455a6344513e9b/)]: question answering on Quizbowl
+- [KorQuAD](https://korquad.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0x7b06f2ebd0584748a3a281018e7d19b0/)]: Korean question answering
+- [RecipeQA](https://hucvl.github.io/recipeqa/) [[instructions](https://worksheets.codalab.org/worksheets/0x44226bd1e87546f1bdaea162090c4a7d/)]: multimodal comprehension of cooking recipes
 - [COIN](https://coinnlp.github.io/) [[instructions](https://worksheets.codalab.org/worksheets/0x683ccf06dbe34c0384465f861020f917/)]: commonsense inference
-- [HYPE](https://hype.stanford.edu/): image generation
-- [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/): chest x-ray interpretation
-- [MURA](https://stanfordmlgroup.github.io/competitions/mura/): bone x-ray interpretation
+- [HYPE](https://hype.stanford.edu/) [[instructions](https://worksheets.codalab.org/worksheets/0xcd8c3390ab394a50b047ee86a9f84fa0/)]: image generation
+- [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/) [[instructions](https://worksheets.codalab.org/worksheets/0x693b0063ee504702b21f94ffb2d99c6d/)]: chest x-ray interpretation
+- [MURA](https://stanfordmlgroup.github.io/competitions/mura/) [[instructions](https://worksheets.codalab.org/worksheets/0x42dda565716a4ee08d61f0a23656d8c0/)]: bone x-ray interpretation
 
 # Hosting a competition
 
