@@ -31,6 +31,10 @@ If you have used up your disk quota and want to reduce your disk usage, here are
 
 ## Common Errors
 
+### Adding bundles to a worksheet via `cl add <bundle> .` doesn't work.
+
+This is the old syntax.  Do `cl add <bundle>` to add to the current worksheet and `cl add <bundle> -w <worksheet>` to add to a particular worksheet.
+
 ### I upgraded CodaLab and now I'm getting an error like: `ValueError: unknown url type: local/rest/worksheets?specs=%2F`
 
 Run `cl alias main https://worksheets.codalab.org` and retry your command.
