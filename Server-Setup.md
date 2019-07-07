@@ -1,27 +1,23 @@
-It's very easy to run your own instance of CodaLab Worksheets!
-You may want to do this if you'd like to tightly integrate CodaLab with your computational resources
-or want to locally explore its features.
-
-We package a helper script that orchestrates a full CodaLab server on your machine in our GitHub repo.
-This script uses Docker to bring up all the necessary components.
+It's easy to run your own instance of CodaLab Worksheets!
+You may want to do this if you'd like to use CodaLab locally on your laptop or on your organization's own compute cluster, or if you want to develop and test CodaLab features.
 
 # Requirements
 
-All you need is a version of Docker and docker-compose compatible with docker-compose file version 3.5
-Note that while Docker/docker-compose should work cross-platform, we only test deployment on Ubuntu.
-If you'd like to deploy on Mac or Windows and run into issues, feel free to let us know, but those platforms
-are not fully supported at the moment.
+All you need is a version of Docker and docker-compose compatible with docker-compose file version 3.5.
+Note that while Docker/docker-compose should be cross-platform, we have only tested Ubuntu.
+If you try to use CodaLab on MacOS or Windows and run into issues, feel free to let us know, but those platforms
+are not officially supported at the moment.
 
 * [docker](https://docs.docker.com/install/) version 17.12.0+
 * [docker-compose](https://docs.docker.com/compose/install/) version 1.18.0+
 
-Make sure you have the source code:
+Get the source code:
     
     git clone https://github.com/codalab/codalab-worksheets
 
 # Running
 
-The basic command to start the CodaLab Service is 
+You can start the CodaLab service with one command:
 
     ./codalab_service.py start
 
