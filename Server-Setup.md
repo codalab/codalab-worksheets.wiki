@@ -107,13 +107,21 @@ hour because lots of packages have to be installed):
 
 ## Testing
 
-To run the tests against an instance that you've already set up: 
+To run the tests against an instance that you've already set up:
 
     ./codalab_service.py test default
 
 You can also start an instance and run tests on it using the `-t` (`--test-build`) option:
 
     ./codalab_service.py start -t
+
+To fix any style issues for the Python code:
+
+    virtualenv -p python3.6 venv3.6
+    venv3.6/bin/pip install black
+    venv3.6/bin/black codalab worker --diff
+
+These must pass before you submit a PR.
 
 ## Debugging
 
