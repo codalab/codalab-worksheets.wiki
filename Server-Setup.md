@@ -17,9 +17,14 @@ Get the source code:
 
 # Running
 
-You can start the CodaLab service with one command:
+If you're in a hurry, you can start the CodaLab service (frontend, backend, one worker) with one command:
 
     ./codalab_service.py start
+
+You can then go to `http://localhost`, sign in with the root `codalab` user (password `codalab`), try running some bundles.  To use the version of the CLI from the repo, do:
+
+    ./setup.sh client
+    cl work localhost::  # Login with the same codalab credentials above
 
 ## Configuration
 
