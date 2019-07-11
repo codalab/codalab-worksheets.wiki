@@ -25,14 +25,17 @@ worker) with one command:
     ./codalab_service.py start
 
 You can then go to `http://localhost`, sign in with the root `codalab` user
-(password `codalab`), try running some bundles.  To use the version of the CLI
-from the repo, do:
+(password `codalab`), try running some bundles.  Normally, you'd install the
+CLI using `pip`, but to use the version of the CLI from the repo, you can run
+it in Docker:
 
-    ./setup.sh client
-    cl work localhost::  # Login with the same codalab credentials above
+    docker exec codalab_rest-server_1 cl run date
 
-That's it!  Note that a full deployment of CodaLab service consists of the
-following Docker containers running the associated images:
+That's it!
+
+Note that a full deployment of CodaLab service consists of the
+following Docker containers running the associated images, which you can see
+by running `docker ps`:
 
 Docker Container | Docker Image Used            | Purpose
 -----------------|------------------------------|-------------------------------------------------
@@ -109,11 +112,15 @@ hour because lots of packages have to be installed):
 
 To run the tests against an instance that you've already set up:
 
-    ./codalab_service.py test default
+    ./codalab_service.py start -s test
+
+Or to run a specific test (e.g., basic):
+
+    docker exec codalab_rest-server_1 python test_cli.py basic
 
 You can also start an instance and run tests on it using the `-t` (`--test-build`) option:
 
-    ./codalab_service.py start -t
+    ./codalab_service.py start -s default test
 
 To fix any style issues for the Python code:
 
