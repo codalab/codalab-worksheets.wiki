@@ -144,10 +144,6 @@ You can execute commands in the Docker images to see what's going on, for exampl
 
     docker exec codalab_worker_1 ls /home/codalab/bundles
 
-Or alternatively:
-
-    ./codalab_service.py run worker 'ls /home/codalab/bundles'
-
 # Production
 
 If you want to make the CodaLab instance more permanent and exposed to a larger set of users, there are a couple
