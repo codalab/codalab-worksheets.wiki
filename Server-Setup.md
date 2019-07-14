@@ -118,7 +118,7 @@ Or to run a specific test (e.g., basic):
 
     docker exec codalab_rest-server_1 python test_cli.py basic
 
-You can also start an instance and run tests on it using the `-t` (`--test-build`) option:
+You can also start an instance and run tests on it:
 
     ./codalab_service.py start -b -d -v local -s default test
 
