@@ -33,6 +33,11 @@ it in Docker:
 
 That's it!
 
+If the machine where you will run your jobs does not have at least 2G memory, you can add additional parameters when 
+you submit your jobs as following:
+
+    docker exec codalab_rest-server_1 cl run date --request-memory 100m
+
 Note that a full deployment of CodaLab service consists of the
 following Docker containers running the associated images, which you can see
 by running `docker ps`:
@@ -143,6 +148,10 @@ Or to see the logs of all the Docker containers:
 You can execute commands in the Docker images to see what's going on, for example:
 
     docker exec codalab_worker_1 ls /home/codalab/bundles
+
+After you go through all the above steps, if your job is still in staged state and you don't find anything useful
+from above logs, you can check your local resources (memory/available disk space). If your memory doesn't have 2G, you 
+can resubmit your jobs using option `--request-memory 100m`.
 
 # Production
 
