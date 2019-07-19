@@ -157,30 +157,30 @@ If you want to modify the database schema, use `alembic`, which must be run in D
 
 1. Rebuild the Docker image for the rest server:
 
-    ./codalab_service start -b -d -v local -s rest-server
+        ./codalab_service start -b -d -v local -s rest-server
 
 1. Auto-generate the migration:
 
-    docker exec codalab_rest-server_1 alembic revision --autogenerate -m "description of your migration"
+        docker exec codalab_rest-server_1 alembic revision --autogenerate -m "description of your migration"
 
 1. This creates the migration script in the Docker image (file name is printed to stdout), which you need to copy out into your local code base:
 
-    docker cp codalab_rest-server_1:/opt/codalab-worksheets/alembic/versions/<file> alembic/versions
+        docker cp codalab_rest-server_1:/opt/codalab-worksheets/alembic/versions/<file> alembic/versions
 
 1. Modify the migration script as necessary.
 
 1. Rebuild the Docker image:
 
-    ./codalab_service start -b -d -v local -s rest-server
+        ./codalab_service start -b -d -v local -s rest-server
 
 1. Run the migration:
 
-    docker exec codalab_rest-server_1 alembic upgrade head
+        docker exec codalab_rest-server_1 alembic upgrade head
 
-1. Check that the migration was successful by looking at the database:
+1. Check that the migration was successful by looking at the database schema (use `desc <table>`):
 
-    docker exec -ti codalab_mysql_1 bash
-    mysql -u codalab -p codalab_bundles   # Type in `codalab` as the password
+        docker exec -ti codalab_mysql_1 bash
+        mysql -u codalab -p codalab_bundles   # Type in `codalab` as the password
 
 # Production
 
