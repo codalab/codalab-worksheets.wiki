@@ -172,7 +172,7 @@ If you want to modify the database schema, use `alembic` to create a migration. 
 
         ./codalab_service.py start -b -d -v local -s rest-server
 
-1. Run the migration:
+1. Apply the migration to change the actual database:
 
         docker exec codalab_rest-server_1 alembic upgrade head
 
