@@ -157,21 +157,21 @@ If you want to modify the database schema, use `alembic`, which must be run in D
 
 1. Rebuild the Docker image for the rest server:
 
-        ./codalab_service start -b -d -v local -s rest-server
+        ./codalab_service.py start -b -d -v local -s rest-server
 
 1. Auto-generate the migration:
 
         docker exec codalab_rest-server_1 alembic revision --autogenerate -m "description of your migration"
 
-1. This creates the migration script in the Docker image (file name is printed to stdout), which you need to copy out into your local code base:
+1. This creates the migration script in the Docker image (file name is printed to stdout, call it <file>), which you need to copy out into your local code base:
 
         docker cp codalab_rest-server_1:/opt/codalab-worksheets/alembic/versions/<file> alembic/versions
 
-1. Modify the migration script as necessary.
+1. Modify the migration script <file> as necessary.
 
 1. Rebuild the Docker image:
 
-        ./codalab_service start -b -d -v local -s rest-server
+        ./codalab_service.py start -b -d -v local -s rest-server
 
 1. Run the migration:
 
