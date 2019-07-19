@@ -144,26 +144,25 @@ You can execute commands in the Docker images to see what's going on, for exampl
 
     docker exec codalab_worker_1 ls /home/codalab/bundles
 
-## Creating database migrations
+## Database migrations
 
-If you want to modify the database schema, use `alembic`, which must be run in Docker.
+If you just want to update your database, run the following command (which includes something to update the database schema via `alembic`):
 
-1. If you are doing this for the first time, run (in the future, this should be run automatically for you):
+    ./codalab_service.py -s init
 
-        docker exec codalab_rest-server_1 alembic stamp head
-        docker exec codalab_rest-server_1 alembic upgrade head
+If you want to modify the database schema, use `alembic` to create a migration.  Note that everything must be run in Docker, but your modifications are outside in your local codebase.
 
-1. Modify `codalab/model/tables.py` locally as you see fit.
+1. Modify `codalab/model/tables.py` in your local codebase to the desired schema.
 
 1. Rebuild the Docker image for the rest server:
 
         ./codalab_service.py start -b -d -v local -s rest-server
 
-1. Auto-generate the migration:
+1. Auto-generate the migration script:
 
         docker exec codalab_rest-server_1 alembic revision --autogenerate -m "description of your migration"
 
-1. This creates the migration script in the Docker image (file name is printed to stdout, call it <file>), which you need to copy out into your local code base:
+1. The migration script is created in the Docker image (the file name of the script is printed to stdout, call it <file>), which you need to copy out into your local codebase:
 
         docker cp codalab_rest-server_1:/opt/codalab-worksheets/alembic/versions/<file> alembic/versions
 
