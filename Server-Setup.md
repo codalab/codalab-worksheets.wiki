@@ -150,8 +150,8 @@ If you want to modify the database schema, use `alembic`, which must be run in D
 
 1. If you are doing this for the first time, run (in the future, this should be run automatically for you):
 
-    docker exec codalab_rest-server_1 alembic stamp head
-    docker exec codalab_rest-server_1 alembic upgrade head
+        docker exec codalab_rest-server_1 alembic stamp head
+        docker exec codalab_rest-server_1 alembic upgrade head
 
 1. Modify `codalab/model/tables.py` locally as you see fit.
 
