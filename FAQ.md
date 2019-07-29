@@ -45,6 +45,6 @@ Run `cl alias main https://worksheets.codalab.org` and retry your command.
 
 Each bundle uploaded to CodaLab is read-only. If a command you are running creates new files, you'll have to create a duplicate of the in the run command. For example, instead of running `cl run :src 'cd src && make`, run `cl run src-orig:src 'cp -RL src-orig src && cd src && make'`. Your freshly compiled executable will now be present in the `src` directory inside the last bundle.
 
-### How do I know how much resources my job has?
+### How much resources (memory, GPUs, etc.) does my run get?
 
 The exact resources vary at any point in time, but you can do `cl run "free; nvidia-smi; df"` to get the most accurate statistics on the actual environment.  Remember to use `--request-memory`, `--request-gpus` appropriately.
