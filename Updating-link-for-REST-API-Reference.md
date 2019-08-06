@@ -9,6 +9,6 @@
 * [Competitions](Competitions)
 * [Server Setup](Server-Setup)
 * [Code Overview](Code-Overview)
-* [REST API Reference](http://codalab.org/codalab-worksheets/rest.html)
+* [REST API Reference](https://github.com/codalab/codalab-worksheets/wiki/REST-API-Reference)
 * [About](About)
 * [Frequently Asked Questions](https://github.com/codalab/codalab-worksheets/wiki/FAQ)
